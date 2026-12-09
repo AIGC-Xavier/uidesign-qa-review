@@ -145,6 +145,8 @@ Compare a developed page, screenshots, or frontend source code against the desig
 
 It focuses on layout, sizing, spacing, border radius, typography, colour and state presentation, and ignores copy wording, real data and image subject matter.
 
+Reports are delivered in Chinese.
+
 ## Three ways to use it
 
 | Input | How it is checked | What the delivery focuses on |
