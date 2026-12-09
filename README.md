@@ -132,3 +132,142 @@ git clone https://github.com/AIGC-Xavier/uidesign-qa-review.git "$HOME/.claude/s
 这是供 AI 助手使用的工作指令，不附带浏览器、Figma 连接器、源码运行环境或文档生成器。页面访问、源码读取、预览启动和文档导出取决于所用工具与权限。
 
 走查默认不修改代码和设计稿；用户要求修复时才执行对应修改。源码静态检查不能证明最终渲染效果，视觉报告也不能替代完整业务测试。仅有截图时，不把目测估计写成精确测量。
+
+---
+
+# English
+
+# uidesign-qa-review
+
+**AIGC-Xavier · UI design review skill**
+
+Compare a developed page, screenshots, or frontend source code against the design mockups, and turn visual-fidelity gaps into an evidence-backed, locatable issue list that developers can fix.
+
+It focuses on layout, sizing, spacing, border radius, typography, colour and state presentation, and ignores copy wording, real data and image subject matter.
+
+## Three ways to use it
+
+| Input | How it is checked | What the delivery focuses on |
+| --- | --- | --- |
+| Design mockups + implementation screenshots | Visual comparison at the same scale and state | Where the differences are, screenshot evidence, and how to fix them |
+| Design mockups + page link | Visit the page, capture the matching states, then compare with the design | Page and state coverage, visual issues, and items that could not be checked |
+| Design mockups + frontend source | Locate the component and style source, compare against the design properties; verify the actual rendering when it can run | File and line numbers, components or variables, why the difference exists, and where to fix it |
+
+The three ways can be combined. Suitable for design acceptance, frontend self-checks, and regression checks after fixes.
+
+## Core capabilities
+
+- **Visual-fidelity check**: container layout, control sizes, type hierarchy, colours, borders, border radius, shadows and icon styles.
+- **Source location**: map a design area to its page component, style file and design variables to find the code that actually applies.
+- **Style tracing**: check inheritance, specificity, component variants, theme overrides, breakpoints and conditional branches, instead of judging from a single style declaration.
+- **Multi-state comparison**: cover light/dark themes, focus, hover, disabled, loading, error and overlay states as needed.
+- **Evidence grading**: distinguish browser-rendering confirmation, static source confirmation and items still to verify; do not present an unrun code review as a complete visual acceptance.
+- **Developer handoff**: impact level, design-vs-implementation differences, code location and fix direction; issues with the same cause are recorded together.
+
+## Review dimensions
+
+| Dimension | What is checked |
+| --- | --- |
+| Layout & alignment | Page structure, container and column widths, horizontal and vertical alignment, distribution of side-by-side items |
+| Sizes & spacing | Control width and height, horizontal and vertical gaps, content-area margins, and padding inside cards and list items |
+| Typography | Font, size, weight, line height and alignment, checked separately for headings, body and supporting text |
+| Colour & fill | Page and component backgrounds, text at each level, icons, dividers, borders, button and tag fills |
+| Radius & shape | Corners of cards, buttons, inputs and image containers, and how radius relates to component size |
+| Stacking & effects | Element order, shadows, background blur and mask rendering |
+| Icon specs | Icon size, actual occupied area, stroke weight, colour and alignment with text |
+
+Checks must be done in the matching theme and state. Copy and image-subject differences are not fidelity issues, but an image container's ratio, cropping and layout are still in scope.
+
+## Workflow
+
+1. **Set the baseline**: confirm the design version, target page, viewport, theme and states to check.
+2. **Gather materials**: read the design and implementation screenshots; when source is provided, locate the routes, components and styles they depend on.
+3. **Compare layer by layer**: check page structure first, then component geometry, text, colour and state presentation.
+4. **Verify the cause**: trace the styles that apply; when it can run, confirm the final result with browser screenshots and computed styles.
+5. **Write up the report**: order by impact, give evidence and code locations, and list blocking and uncovered items.
+6. **Re-check after fixes**: reuse the issue numbers and record what is fixed, what remains, or what could not be retested.
+
+## Quick install
+
+Install Git first, then run the matching commands in a terminal (macOS, Linux or Windows WSL).
+
+### Codex
+
+```bash
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+git clone https://github.com/AIGC-Xavier/uidesign-qa-review.git "${CODEX_HOME:-$HOME/.codex}/skills/uidesign-qa-review"
+```
+
+After installation, start a new conversation and type `$uidesign-qa-review` with the design mockups, page link or source path attached.
+
+### Claude Code
+
+```bash
+mkdir -p "$HOME/.claude/skills"
+git clone https://github.com/AIGC-Xavier/uidesign-qa-review.git "$HOME/.claude/skills/uidesign-qa-review"
+```
+
+After installation, type `/uidesign-qa-review` with the review materials attached. The skill is available across projects on this machine; see the [Claude Code skills documentation](https://code.claude.com/docs/en/skills).
+
+The examples below use Codex's `$uidesign-qa-review` form; in Claude Code, use `/uidesign-qa-review` instead.
+
+## Usage examples
+
+### Screenshot comparison
+
+```text
+Use $uidesign-qa-review to compare these two screenshots.
+The first is the design mockup, the second is the developed page. Ignore copy and image-content differences,
+check colours, font sizes, spacing, border radius and layout, and output an actionable issue list for developers.
+```
+
+### Page and multi-state review
+
+```text
+Use $uidesign-qa-review to check this test page against the Figma design.
+Align viewport and theme, and cover the default, filled, loading, error and overlay states.
+Record the states that cannot be triggered, and output a PDF report with embedded evidence images that can be forwarded as-is.
+```
+
+### Frontend source vs design mockup
+
+```text
+Use $uidesign-qa-review to check the source of the specified page or component in the current project
+against the Figma design I provided.
+Locate the components, styles, theme variables and responsive rules actually used,
+and check layout, button sizes, input heights, fonts, spacing, border radius and state styles.
+Verify the actual rendering when a preview can run; mark the parts that cannot run as static-only checks.
+For each issue, give the file and line number, the design basis, the implementation difference and a concrete fix direction.
+Output the report only this time; do not change code.
+```
+
+### Re-check after fixes
+
+```text
+Use $uidesign-qa-review to re-check this batch of fixed issues.
+Against the original issue numbers, the design mockups and the current source, check the affected pages and light/dark states,
+and record what is fixed, what remains, and what lacks test conditions.
+```
+
+## Report contents
+
+- **Review overview**: design baseline, implementation version, environment, how it was checked, and coverage.
+- **Issue counts**: number of confirmed issues and their impact distribution; rendering-confirmed vs source-confirmed.
+- **Issue details**: location, state, design presentation, implementation presentation, evidence and fix suggestions.
+- **Code locations**: when source is provided, file and line numbers, components, selectors or variables, and the affected scope.
+- **Items to verify**: parts that could not be accessed, could not run, could not trigger a state, or lacked evidence.
+
+When a PDF or Word report needs to be forwarded on its own, ask for the evidence images to be embedded in the file so they are not lost in forwarding.
+
+## Special review rules
+
+- **Check against the design spec too**: when a design spec or Design Token document is provided, check whether the implementation follows it as well, and cite the specific item or variable in the issue.
+- **Be careful judging colour from photos**: photos of a screen can be affected by angle and lighting, which lowers colour-judgement accuracy; slight differences need to be re-checked with a direct screenshot or style values.
+- **Merge duplicate issues**: several deviations with the same cause are merged into one "global issue" listing the confirmed affected scope, instead of counting them repeatedly.
+- **List only confirmed deviations**: the issue list does not enumerate dimensions that passed; the checked scope and the items to verify are stated separately.
+
+## Tools and scope
+
+These are working instructions for an AI assistant; no browser, Figma connector, source runtime or document generator is bundled. Page access, source reading, preview startup and document export depend on the tools and permissions in use.
+
+By default the review does not change code or design mockups; it only makes the changes the user asks for. Static source checks cannot prove the final rendered result, and a visual report cannot replace a full functional test. With screenshots only, do not write estimated measurements as exact figures.
